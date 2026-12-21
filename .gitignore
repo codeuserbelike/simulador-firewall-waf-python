@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+output/*.html
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/

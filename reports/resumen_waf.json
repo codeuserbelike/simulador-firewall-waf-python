@@ -1,0 +1,179 @@
+{
+  "generated_at_utc": "2026-12-21T21:53:57.464656+00:00",
+  "simulation_summary": {
+    "total_http_requests_simulated": 42,
+    "bypassed_health_checks": 2,
+    "inspected_requests": 40,
+    "allowed_requests": 23,
+    "blocked_waf": 12,
+    "blocked_rate_limit": 5,
+    "monitored_alerts": 2,
+    "false_positives_on_legitimate": 0
+  },
+  "hits_by_rule": {
+    "WAF-SQLI-01": 4,
+    "WAF-XSS-01": 2,
+    "WAF-LFI-01": 2,
+    "WAF-SSRF-01": 3,
+    "WAF-BOT-01": 3
+  },
+  "rate_limiter": {
+    "algorithm": "token_bucket",
+    "capacity": 5,
+    "refill_rate_per_sec": 1.0,
+    "tracked_clients": 8
+  },
+  "phases": {
+    "phase_1_legitimate_traffic": {
+      "health_probes_bypassed": 2,
+      "health_all_ok": true,
+      "inspected_requests": 16,
+      "allowed_200": 16,
+      "false_positives": 0
+    },
+    "phase_2_attack_blocking": {
+      "total_attacks_sent": 12,
+      "blocked_403": 12,
+      "detection_rate_pct": 100.0
+    },
+    "phase_3_monitor_shadow_mode": {
+      "requests_sent": 2,
+      "allowed_with_alert_header": 2,
+      "matched_rules": [
+        "WAF-SQLI-01",
+        "WAF-BOT-01"
+      ]
+    },
+    "phase_4_rate_limit_burst": {
+      "burst_requests_sent": 10,
+      "bucket_capacity": 5,
+      "allowed_200": 5,
+      "blocked_429": 5,
+      "retry_after_header_sample": "1"
+    }
+  },
+  "sample_incidents": [
+    {
+      "scenario": "SQLi tautology in query",
+      "status_code": 403,
+      "incident_id": "INC-27D6937E",
+      "rule_id": "WAF-SQLI-01",
+      "severity": "CRITICAL",
+      "owasp": "OWASP A03:2021",
+      "mitre": "MITRE T1190"
+    },
+    {
+      "scenario": "SQLi UNION SELECT in path",
+      "status_code": 403,
+      "incident_id": "INC-79CE6C86",
+      "rule_id": "WAF-SQLI-01",
+      "severity": "CRITICAL",
+      "owasp": "OWASP A03:2021",
+      "mitre": "MITRE T1190"
+    },
+    {
+      "scenario": "SQLi stacked DROP TABLE in JSON body",
+      "status_code": 403,
+      "incident_id": "INC-E939EF6F",
+      "rule_id": "WAF-SQLI-01",
+      "severity": "CRITICAL",
+      "owasp": "OWASP A03:2021",
+      "mitre": "MITRE T1190"
+    },
+    {
+      "scenario": "Reflected XSS <script> tag",
+      "status_code": 403,
+      "incident_id": "INC-8E2E6F82",
+      "rule_id": "WAF-XSS-01",
+      "severity": "HIGH",
+      "owasp": "OWASP A03:2021",
+      "mitre": "MITRE T1190"
+    },
+    {
+      "scenario": "Double-encoded XSS onerror evasion",
+      "status_code": 403,
+      "incident_id": "INC-485A9DD8",
+      "rule_id": "WAF-XSS-01",
+      "severity": "HIGH",
+      "owasp": "OWASP A03:2021",
+      "mitre": "MITRE T1190"
+    },
+    {
+      "scenario": "Path Traversal /etc/passwd",
+      "status_code": 403,
+      "incident_id": "INC-E4A8CFF1",
+      "rule_id": "WAF-LFI-01",
+      "severity": "HIGH",
+      "owasp": "OWASP A01:2021",
+      "mitre": "MITRE T1190"
+    },
+    {
+      "scenario": "Double-encoded Path Traversal win.ini",
+      "status_code": 403,
+      "incident_id": "INC-5A9AFE3C",
+      "rule_id": "WAF-LFI-01",
+      "severity": "HIGH",
+      "owasp": "OWASP A01:2021",
+      "mitre": "MITRE T1190"
+    },
+    {
+      "scenario": "SSRF AWS IMDS metadata endpoint",
+      "status_code": 403,
+      "incident_id": "INC-3223F404",
+      "rule_id": "WAF-SSRF-01",
+      "severity": "CRITICAL",
+      "owasp": "OWASP A10:2021",
+      "mitre": "MITRE T1552"
+    },
+    {
+      "scenario": "SSRF GCP metadata in Referer header",
+      "status_code": 403,
+      "incident_id": "INC-3C47806F",
+      "rule_id": "WAF-SSRF-01",
+      "severity": "CRITICAL",
+      "owasp": "OWASP A10:2021",
+      "mitre": "MITRE T1552"
+    },
+    {
+      "scenario": "SSRF gopher protocol smuggling",
+      "status_code": 403,
+      "incident_id": "INC-5B842642",
+      "rule_id": "WAF-SSRF-01",
+      "severity": "CRITICAL",
+      "owasp": "OWASP A10:2021",
+      "mitre": "MITRE T1552"
+    },
+    {
+      "scenario": "Automated scanner sqlmap User-Agent",
+      "status_code": 403,
+      "incident_id": "INC-F2009529",
+      "rule_id": "WAF-BOT-01",
+      "severity": "MEDIUM",
+      "owasp": "OWASP A05:2021",
+      "mitre": "MITRE T1595"
+    },
+    {
+      "scenario": "Automated scanner Nikto User-Agent",
+      "status_code": 403,
+      "incident_id": "INC-9C2D8B68",
+      "rule_id": "WAF-BOT-01",
+      "severity": "MEDIUM",
+      "owasp": "OWASP A05:2021",
+      "mitre": "MITRE T1595"
+    },
+    {
+      "scenario": "SQLi SLEEP() in MONITOR mode",
+      "status_code": 200,
+      "incident_id": "INC-DB9C670D",
+      "rule_id": "WAF-SQLI-01",
+      "action": "MONITOR"
+    },
+    {
+      "scenario": "Scanner Nmap UA in MONITOR mode",
+      "status_code": 200,
+      "incident_id": "INC-BB921D6D",
+      "rule_id": "WAF-BOT-01",
+      "action": "MONITOR"
+    }
+  ]
+}
